@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShikshaSetu AI Tutor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <img id="splash-logo" src="favicon_io/android-chrome-512x512.png"/>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen">
+        <div class="container">
+            <h2 class="welcome-title">Welcome to ShikshaSetu!</h2>
+            <form id="welcome-form" class="welcome-form">
+                 <div class="form-group">
+                    <label for="languagePref" id="langLabel">Choose Your Language / अपनी भाषा चुनें:</label>
+                    <select id="languagePref" required>
+                        <option value="" disabled selected>-- Select --</option>
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="kumaoni">कुमाऊँनी</option>
+                        <option value="pa">ਪੰਜਾਬੀ</option>
+                    </select>
+                </div>
+
+                <div id="user-details">
+                    <div class="form-group">
+                        <label for="studentName" id="nameLabel">Your Name:</label>
+                        <input type="text" id="studentName" placeholder="e.g., Priya" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="skillLevel" id="skillLabel">Your Skill Level:</label>
+                        <select id="skillLevel" required>
+                            <option value="Beginner" id="skillBeginner">Beginner</option>
+                            <option value="Intermediate" id="skillIntermediate">Intermediate</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-btn" id="startBtn">Start Learning</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen">
+        <div class="container">
+            <header class="chat-header">
+                <div class="header-content">
+                    <img src="favicon_io/favicon-32x32.png"/>
+                    <h1 class="header-title" >Shiksha<span class="header-title-span">Setu</span></h1>
+                </div>
+                <button id="mockTestBtn" class="secondary-btn">Mock Test</button>
+            </header>
+
+            <main id="chat-container" class="chat-main">
+                <div class="chat-messages">
+                    <!-- Chat messages will be appended here -->
+                </div>
+            </main>
+
+            <footer class="chat-footer">
+                <div class="input-wrapper">
+                    <input type="text" id="userInput" placeholder="Ask me a question..." class="user-input">
+                    <button id="micButton" class="mic-button">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    </button>
+                    <button id="sendButton" class="send-button">
+                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 12h14"></path></svg>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- Test Screen -->
+    <div id="test-screen" class="screen">
+        <div class="container modal-content">
+            <h2 id="test-title" class="modal-title">Mock Test</h2>
+            <form id="test-form">
+                <div class="question">
+                    <p id="q1-text"></p>
+                    <div class="options">
+                        <div class="option"><input type="radio" id="q1a" name="q1" value="a"><label id="q1a-label" for="q1a"></label></div>
+                        <div class="option"><input type="radio" id="q1b" name="q1" value="b"><label id="q1b-label" for="q1b"></label></div>
+                        <div class="option"><input type="radio" id="q1c" name="q1" value="c"><label id="q1c-label" for="q1c"></label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p id="q2-text"></p>
+                    <div class="options">
+                        <div class="option"><input type="radio" id="q2a" name="q2" value="a"><label id="q2a-label" for="q2a"></label></div>
+                        <div class="option"><input type="radio" id="q2b" name="q2" value="b"><label id="q2b-label" for="q2b"></label></div>
+                        <div class="option"><input type="radio" id="q2c" name="q2" value="c"><label id="q2c-label" for="q2c"></label></div>
+                    </div>
+                </div>
+                <button type="submit" id="submitTestBtn" class="primary-btn">Submit Test</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="container modal-content">
+             <h2 id="results-title" class="modal-title">Your Results</h2>
+             <p id="results-text" class="results-text"></p>
+             <button id="continue-learning-btn" class="primary-btn">Continue Learning</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
