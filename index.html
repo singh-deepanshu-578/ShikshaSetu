@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>ShikshaSetu AI Tutor</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +50,69 @@
         </div>
     </div>
 
+    <!-- Learning Path Screen -->
+    <div id="learning-screen" class="screen">
+        <div class="container">
+            <header class="chat-header">
+                <div class="header-content">
+                    <img src="favicon_io/favicon-32x32.png"/>
+                    <h1 class="header-title">Shiksha<span class="header-title-span">Setu</span></h1>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button id="editPrefBtn" class="secondary-btn">Edit</button>
+                    <button id="goToChatBtn" class="primary-btn">Open Chat</button>
+                    <button id="mockTestBtn" class="secondary-btn">Mock Test</button>
+
+                </div>
+            </header>
+
+            <main class="modal-content" style="flex:1; overflow:auto;">
+                <h2 id="lp-title" class="modal-title">Your Learning Path</h2>
+                <p id="lp-subtitle">A customised set of short modules to begin.</p>
+
+                <div id="modules-list" class="modules-grid">
+                    <!-- Module cards populated by JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Module Viewer (new) -->
+    <div id="module-viewer" class="screen">
+        <div class="container">
+            <header class="chat-header">
+                <div class="header-content">
+                    <img src="favicon_io/favicon-32x32.png"/>
+                    <h1 class="header-title" id="viewer-module-title">Module Title</h1>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button id="viewer-close-btn" class="secondary-btn">Back</button>
+                </div>
+            </header>
+
+            <main class="modal-content viewer-content" style="flex:1; overflow:auto;">
+                <div id="viewer-progress" class="viewer-progress">
+                    <div id="viewer-progress-bar" class="viewer-progress-bar" style="width:0%"></div>
+                </div>
+
+                <div id="lesson-step" class="lesson-step">
+                    <p id="lesson-text"></p>
+                </div>
+
+                <div class="viewer-controls">
+                    <button id="ttsBtn" class="secondary-btn">🔊 Listen</button>
+                    <div style="flex:1"></div>
+                    <button id="prevStepBtn" class="secondary-btn">Previous</button>
+                    <button id="nextStepBtn" class="primary-btn">Next</button>
+                </div>
+
+                <div style="margin-top:12px; display:flex; justify-content:center;">
+                    <button id="finishModuleBtn" class="primary-btn">Finish Module</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
     <!-- Chat Screen -->
     <div id="chat-screen" class="screen">
         <div class="container">
@@ -58,7 +121,7 @@
                     <img src="favicon_io/favicon-32x32.png"/>
                     <h1 class="header-title" >Shiksha<span class="header-title-span">Setu</span></h1>
                 </div>
-                <button id="mockTestBtn" class="secondary-btn">Mock Test</button>
+                <button id="backToHomeBtn" class="secondary-btn">← Back</button>
             </header>
 
             <main id="chat-container" class="chat-main">
@@ -70,12 +133,8 @@
             <footer class="chat-footer">
                 <div class="input-wrapper">
                     <input type="text" id="userInput" placeholder="Ask me a question..." class="user-input">
-                    <button id="micButton" class="mic-button">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
-                    </button>
-                    <button id="sendButton" class="send-button">
-                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 12h14"></path></svg>
-                    </button>
+                    <button id="micButton" class="mic-button">🎤</button>
+                    <button id="sendButton" class="send-button">➡️</button>
                 </div>
             </footer>
         </div>
@@ -119,4 +178,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
