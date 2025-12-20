@@ -496,7 +496,7 @@ function handleUserQuery() {
     getAiResponse(query);
 }
 async function getAiResponse(prompt) {
-    const apiKey = "AIzaSyBLhbsXyk7Nqd2KClsH7P7AgOOTtj02o4c";
+    const apiKey = "";
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5:generateContent?key=${apiKey}`;
     const systemPrompt = `You are 'ShikshaSetu,' an AI tutor. The user's name is ${userPreferences.name}, their preferred language is ${userPreferences.language}, and their skill level is ${userPreferences.skillLevel}. Your primary task is to answer in the user's preferred language and dialect. Explain academic concepts simply. Do not use English words in parentheses.`;
 
